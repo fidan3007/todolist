@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .forms{
+    display: flex;
+    margin-left: 50px;
+    margin-top: 50px;
+   
+}
+.list-ul{
+    list-style: none;
+    padding: 0;
+}
+
+.complete{
+    color: rgb(7, 116, 7);
+}
+.forms:hover{
+    color: rgb(113, 128, 130);
+}
+body{
+    background-color: rgb(138, 166, 173);
+    text-align: center;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.todo{
+    border-radius: 40px;
+    background-color: rgb(211, 234, 254);
+    width: 40%;
+    margin-left: 30%;
+    padding-bottom: 50px;
+    padding-top: 30px;
+    margin-top: 100px;
+}
+
+.close{
+    width: 10px;
+    height: 10px;
+    
+    
+}
+
+.add-btn{
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background-color: rgb(138, 166, 173);
+    width: 50px;
+    height: 30px;
+}
+
+.title{
+    color: rgb(23, 70, 99);
+}
+.check{
+    border: none;
+    background: transparent;
+}
+.closee{
+    margin-left: 50px;
+}
+
+    </style>
+</head>
+<body>
+    <div class="todo">
+        <h1 class="title">My To-Do List</h1>
+        <p>{{tasks.count}} tasks</p>
+        <p>{{completed_count}} completed tasks</p>
+        <a class="btn-add" href="{% url 'core:add'%}">       
+        <button class="add-btn" >Add</button></a>
+        <ul class="list-ul">
+            {% for task in tasks %}
+            {% if task.completed == 'False' %}
+            <li>
+                <form class="forms" action="{% url 'core:complete' task.id%}" method="POST">
+                    {% csrf_token %}
+            
+            <button class="check" type="submit"><img style="width: 15px;" src="/images/checkbox.png" alt=""></button>
+                    
+            <label for="">{{task.title}}</label>
+            <a class="closee" href="{% url 'core:delete' task.id %}">
+            <img class="close" src="./images/close.png" alt=""></a>
+            
+        </form>
+            </li>
+            {% else %}
+            <li>
+                <form class="forms complete" action="{% url 'core:complete' task.id%}" method="POST">
+                    {% csrf_token %}
+            
+             <button class="check" type="submit"><img style="width: 15px;" src="/images/check.png" alt=""></button>
+            <label for="">{{task.title}}</label>
+            <a class="closee" href="{% url 'core:delete' task.id %}">
+            <img class="close" src="./images/close.png" alt=""></a>
+        </form>
+            </li>
+            {% endif %}
+            {% endfor %}
+            <!-- <li>
+                <form class="forms complete" action="">
+            <input type="checkbox" name="" id="" >
+            <label for="">tapsirig2</label>
+        </form>
+            </li>
+            <li>
+                <form class="forms" action="">
+            <input type="checkbox" name="" id="">
+            <label for="">tapsirig3</label>
+        </form>
+            </li> -->
+        </ul>
+    </div>
+    
+</body>
+</html>
